@@ -1,6 +1,6 @@
 /* TICKR Store Customization add-on
    Load this file AFTER the existing inline application script.
-   Uses existing globals: db, isAdmin, esc, setStatus.
+   Uses existing globals: db and isAdmin.
 */
 (() => {
   const defaults = {
@@ -94,7 +94,7 @@
     overlay.innerHTML=`<div class="modal" style="width:min(760px,100%)">
       <button class="close" type="button" id="closeStoreCustomization">×</button>
       <h2>تخصيص متجر TICKR</h2>
-      <p class="hint">عدّل النصوص والصورة والألوان، ثم احفظ. استخدم رابط صورة مباشر يبدأ بـ https://</p>
+      <p class="hint">عدّل النصوص والصورة والألوان، ثم احفظ التغييرات.</p>
       <div class="row" id="customTextFields"></div>
       <h3 style="color:var(--gold)">ألوان المتجر</h3>
       <div class="row" id="customColorFields"></div>
@@ -103,9 +103,19 @@
     </div>`;
     document.body.appendChild(overlay);
     document.getElementById("closeStoreCustomization").onclick=()=>overlay.style.display="none";
-    const makeField=([key,label],type="text")=>`<div><label>${label}</label><input data-setting="${key}" type="${type}" /></div>`;
-    document.getElementById("customTextFields").innerHTML=fields.map(x=>makeField(x)).join("");
-    document.getElementById("customColorFields").innerHTML=colors.map(x=>makeField(x,"color")).join("");
+
+    const makeField=([key,label]) => {
+      if(key==="hero_image") return `<div style="grid-column:1/-1">
+        <label>رابط صورة البانر (اختياري)</label>
+        <input data-setting="hero_image" type="url" placeholder="https://..." />
+        <label style="margin-top:10px">أو اختر صورة من الآيفون</label>
+        <input id="heroImageFile" type="file" accept="image/*" />
+        <small style="display:block;opacity:.75;margin-top:5px">الصورة المختارة تُرفع إلى مساحة صور المتجر عند الضغط على حفظ. الحد الأقصى 8 ميجابايت.</small>
+      </div>`;
+      return `<div><label>${label}</label><input data-setting="${key}" type="text" /></div>`;
+    };
+    document.getElementById("customTextFields").innerHTML=fields.map(makeField).join("");
+    document.getElementById("customColorFields").innerHTML=colors.map(([key,label])=>`<div><label>${label}</label><input data-setting="${key}" type="color" /></div>`).join("");
     document.getElementById("saveStoreCustomization").onclick=saveSettings;
   }
 
@@ -118,7 +128,8 @@
     const {data,error}=await db.from("store_settings").select("settings").eq("id",1).maybeSingle();
     if(error){status.textContent="تعذر تحميل الإعدادات: "+error.message;return;}
     const v={...defaults,...(data?.settings||{})};
-    box.querySelectorAll("[data-setting]").forEach(el=>el.value=v[el.dataset.setting]|| (el.type==="color"?"#000000":""));
+    box.querySelectorAll("[data-setting]").forEach(el=>el.value=v[el.dataset.setting] ?? (el.type==="color"?"#000000":""));
+    document.getElementById("heroImageFile").value="";
     status.textContent="";
   }
 
@@ -127,10 +138,28 @@
     const status=document.getElementById("customizationStatus");
     const values={};
     document.querySelectorAll("#storeCustomizationModal [data-setting]").forEach(el=>values[el.dataset.setting]=el.value.trim());
+
+    const file=document.getElementById("heroImageFile")?.files?.[0];
+    if(file) {
+      if(!file.type.startsWith("image/")) { status.textContent="من فضلك اختر ملف صورة فقط."; return; }
+      if(file.size > 8*1024*1024) { status.textContent="حجم الصورة أكبر من 8 ميجابايت. اختر صورة أصغر."; return; }
+    }
     if(values.hero_image && !/^https:\/\/\S+/i.test(values.hero_image)){
       status.textContent="رابط صورة البانر يجب أن يبدأ بـ https://"; return;
     }
+
     status.textContent="جارٍ حفظ التغييرات...";
+    if(file) {
+      status.textContent="جارٍ رفع صورة البانر...";
+      const ext=(file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g,"") || "jpg";
+      const path=`store-banner/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+      const {error:uploadError}=await db.storage.from("product-images").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+      if(uploadError){status.textContent="فشل رفع الصورة: "+uploadError.message;return;}
+      const {data:urlData}=db.storage.from("product-images").getPublicUrl(path);
+      if(!urlData?.publicUrl){status.textContent="تم رفع الصورة لكن تعذر إنشاء رابطها.";return;}
+      values.hero_image=urlData.publicUrl;
+    }
+
     const {error}=await db.from("store_settings").upsert({id:1,settings:values,updated_at:new Date().toISOString()},{onConflict:"id"});
     if(error){status.textContent="فشل الحفظ: "+error.message;return;}
     apply(values);
