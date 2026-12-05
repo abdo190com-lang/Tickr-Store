@@ -123,6 +123,36 @@ async function loadProducts(){
  const {data,error}=await db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false});
  if(error){document.getElementById("productGrid").innerHTML='<div class="empty">تعذر تحميل المنتجات. راجع إعدادات Supabase وسياسات الوصول.</div>';console.error(error);return}
  products=data||[];render();
+} 
+  function galleryHTML(imgs,name,type="card"){
+ if(!imgs.length)return '<div class="photo"><span class="logo">TICKR</span></div>';
+ const height=type==="details"?"360px":"100%";
+ return `<div class="tickr-gallery" style="position:relative;overflow:hidden;height:${height};background:#202020">
+ <div class="tickr-track" style="display:flex;direction:ltr;height:100%;transition:transform .3s ease">
+ ${imgs.map((u,i)=>`<img src="${esc(u)}" alt="${esc(name)} - ${i+1}" style="flex:0 0 100%;width:100%;height:100%;object-fit:${type==="details"?"contain":"cover"}">`).join("")}
+ </div>
+ ${imgs.length>1?`
+ <button onclick="event.stopPropagation();galleryStep(this.closest('.tickr-gallery'),-1)" style="position:absolute;top:45%;left:7px;background:#000b;color:white;border:0;border-radius:50%;padding:7px 12px">‹</button>
+ <button onclick="event.stopPropagation();galleryStep(this.closest('.tickr-gallery'),1)" style="position:absolute;top:45%;right:7px;background:#000b;color:white;border:0;border-radius:50%;padding:7px 12px">›</button>
+ <div style="position:absolute;bottom:9px;left:50%;transform:translateX(-50%);display:flex;gap:6px">
+ ${imgs.map((_,i)=>`<button onclick="event.stopPropagation();galleryTo(this.closest('.tickr-gallery'),${i})" style="width:8px;height:8px;padding:0;border:0;border-radius:50%;background:${i===0?'var(--gold)':'#ffffff99'}"></button>`).join("")}
+ </div>
+ <span class="gallery-count" style="position:absolute;bottom:7px;right:8px;background:#000b;color:white;padding:3px 8px;border-radius:15px;font-size:11px">1 / ${imgs.length}</span>
+ `:""}
+ </div>`;
+}
+function galleryTo(box,index){
+ const total=box.querySelectorAll(".tickr-track img").length;
+ index=(index+total)%total;
+ box.dataset.index=index;
+ box.querySelector(".tickr-track").style.transform=`translateX(-${index*100}%)`;
+ box.querySelector(".gallery-count").textContent=`${index+1} / ${total}`;
+ box.querySelectorAll(".tickr-gallery button").forEach((b,i)=>{
+  if(b.parentElement.style.bottom==="9px")b.style.background=i===index?"var(--gold)":"#ffffff99";
+ });
+}
+function galleryStep(box,step){
+ galleryTo(box,(Number(box.dataset.index)||0)+step);
 }
 function render(){
  const query=(document.getElementById("productSearch")?.value||"").trim().toLowerCase();
