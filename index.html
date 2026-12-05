@@ -29,7 +29,7 @@ footer{border-top:1px solid #29231a;padding:30px 20px;text-align:center;color:#8
 <header><div class="nav">
  <div><div class="logo">TICKR</div><div class="tag">TIMELESS STYLE</div></div>
  <nav class="navlinks"><a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#about">عن TICKR</a><a class="cartlink" href="#" onclick="openCart();return false">السلة (<span id="cartCount">0</span>)</a></nav>
- <button class="btn outline" onclick="openAdmin()">لوحة التحكم</button>
+ <button id="adminEntry" class="btn outline" style="display:none" onclick="openAdmin()">لوحة التحكم</button>
 </div></header>
 <div class="adminbar" id="adminbar">تم تسجيل دخول المدير <button class="btn outline" onclick="openProductForm()">إضافة منتج</button><button class="btn outline" onclick="manageProducts()">إدارة المنتجات</button><button class="btn outline" onclick="manageOrders()">إدارة الطلبات</button><button class="btn outline" onclick="logout()">خروج</button></div>
 <section class="hero" id="home"><div><small>DISCOVER YOUR TIME</small><h1>TICKR</h1><p>أناقة تبدأ من التفاصيل. اكتشف تشكيلتنا المختارة من الساعات التي تضيف لمسة مميزة لكل إطلالة.</p><a class="btn" href="#products" style="display:inline-block;text-decoration:none">تسوق الآن</a></div></section>
