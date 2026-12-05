@@ -171,7 +171,7 @@ function render(){
 function showProduct(id){
  const p=products.find(x=>x.id===id);if(!p)return;
  const imgs=(p.image_urls&&p.image_urls.length?p.image_urls:(p.image_url?[p.image_url]:[]));
- document.getElementById("productDetails").innerHTML=`<div class="details-layout"><div class="details-gallery">${imgs.length?imgs.map((u,i)=>`<img src="${esc(u)}" alt="${esc(p.name)} - ${i+1}">`).join(""):'<div class="photo"><span class="logo">TICKR</span></div>'}</div><div class="details-copy"><small style="color:var(--gold)">${esc(p.category||"TICKR")}</small><h2>${esc(p.name)}</h2><div class="detail-price">${money(p.price)} ${p.old_price?`<span class="old">${money(p.old_price)}</span>`:""}</div><p>${esc(p.description||"لا يوجد وصف متاح لهذا المنتج.")}</p><p class="hint">${Number(p.stock||0)>0?`المتاح بالمخزون: ${Number(p.stock)} قطعة`:"غير متوفر حاليًا"}</p><button class="btn" onclick="addCart('${p.id}');closeModal('detailsModal')">أضف للسلة</button></div></div>`;
+ document.getElementById("productDetails").innerHTML=`<div class="details-layout"><div class="details-gallery">${galleryHTML(imgs,p.name,"details")}</div>
  document.getElementById("detailsModal").style.display="flex";
 }
 function addCart(id){const p=products.find(x=>x.id===id);if(!p)return;let x=cart.find(i=>i.id===id);if(Number(p.stock||0)<=0)return alert("المنتج غير متوفر حاليًا");if(x&&x.qty>=Number(p.stock))return alert("الكمية المطلوبة أكبر من المتاح بالمخزون");x?x.qty++:cart.push({id,qty:1});persistCart();render();alert("تمت إضافة المنتج إلى السلة")}
