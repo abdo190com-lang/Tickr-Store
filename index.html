@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TICKR | TIMELESS STYLE</title>
+<style>
+:root{--bg:#0b0b0b;--panel:#141414;--gold:#c8a45d;--cream:#f4efe5;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:Tahoma,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#090909ed;border-bottom:1px solid #29231a}
+.nav{max-width:1180px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font:bold 30px Georgia,serif;letter-spacing:4px;color:var(--gold);direction:ltr}.tag{font-size:9px;letter-spacing:3px;color:#ddd;text-align:center;direction:ltr;margin-top:3px}
+.navlinks{display:flex;gap:20px;align-items:center}.navlinks a{color:#eee;text-decoration:none;font-size:14px}
+.btn{border:1px solid var(--gold);background:var(--gold);color:#111;padding:11px 17px;border-radius:2px;font-weight:bold}.btn.outline{background:transparent;color:var(--gold)}
+.hero{min-height:480px;display:grid;place-items:center;text-align:center;padding:70px 20px;background:linear-gradient(90deg,#080808e8,#08080880),url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero small{color:var(--gold);letter-spacing:4px;direction:ltr;display:block}.hero h1{font:normal clamp(44px,8vw,82px) Georgia,serif;letter-spacing:7px;color:#fff;margin:15px 0;direction:ltr}.hero p{color:#ddd;max-width:520px;line-height:1.9;margin:0 auto 25px}
+.wrap{max-width:1180px;margin:auto;padding:55px 22px}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px;gap:15px}.sectionhead h2{font:normal 32px Georgia,serif;margin:0;color:var(--gold)}.sectionhead p{color:var(--muted);margin:7px 0 0;font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}.filter{background:transparent;border:1px solid #494033;color:#ddd;padding:8px 14px}.filter.active{background:var(--gold);color:#111;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{background:var(--panel);border:1px solid #292929}.photo{height:245px;background:#202020;display:grid;place-items:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.info{padding:16px}.info h3{font-size:16px;margin:0 0 9px}.price{color:var(--gold);font-weight:bold;direction:ltr;text-align:right}.old{color:#888;text-decoration:line-through;font-size:12px;margin-right:8px}.desc{font-size:12px;color:#aaa;line-height:1.7;min-height:38px}.actions{display:flex;gap:8px;margin-top:13px}.actions button{flex:1;padding:9px 6px;font-size:12px}
+.empty{padding:50px;text-align:center;color:#aaa;border:1px dashed #494033;grid-column:1/-1}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{border:1px solid #30291e;padding:22px;text-align:center}.feature b{color:var(--gold);display:block;margin-bottom:9px}.feature span{font-size:13px;color:#aaa}
+footer{border-top:1px solid #29231a;padding:30px 20px;text-align:center;color:#888;font-size:12px}.footlogo{font:24px Georgia;color:var(--gold);direction:ltr;letter-spacing:4px}
+.overlay{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:center;justify-content:center;padding:15px}.modal{background:#151515;border:1px solid #5a4829;width:min(620px,100%);max-height:90vh;overflow:auto;padding:22px}.modal h2{color:var(--gold);margin-top:0}.modal input,.modal textarea,.modal select{width:100%;background:#090909;color:#eee;border:1px solid #444;padding:11px;margin:6px 0 12px}.modal label{font-size:13px;color:#bbb}.modal .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.close{float:left;background:none;border:0;color:#fff;font-size:24px}.cartline,.adminitem{display:flex;justify-content:space-between;border-bottom:1px solid #333;padding:12px 0;gap:10px}.adminbar{display:none;background:#201b12;padding:10px;text-align:center;color:var(--gold);font-size:13px}.adminbar button{margin:4px}.hint{font-size:12px;color:#d8bd84;line-height:1.8}.status{font-size:12px;color:#bbb;margin:10px 0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.photo{height:220px}.navlinks{gap:10px}.navlinks a{font-size:12px}}
+@media(max-width:520px){.nav{padding:13px}.navlinks a:not(.cartlink){display:none}.hero{min-height:410px}.wrap{padding:40px 15px}.grid{gap:10px}.photo{height:175px}.info{padding:12px}.info h3{font-size:14px}.features{grid-template-columns:1fr}.sectionhead h2{font-size:26px}.modal .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+ <div><div class="logo">TICKR</div><div class="tag">TIMELESS STYLE</div></div>
+ <nav class="navlinks"><a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#about">عن TICKR</a><a class="cartlink" href="#" onclick="openCart();return false">السلة (<span id="cartCount">0</span>)</a></nav>
+ <button class="btn outline" onclick="openAdmin()">لوحة التحكم</button>
+</div></header>
+<div class="adminbar" id="adminbar">تم تسجيل دخول المدير <button class="btn outline" onclick="openProductForm()">إضافة منتج</button><button class="btn outline" onclick="manageProducts()">إدارة المنتجات</button><button class="btn outline" onclick="logout()">خروج</button></div>
+<section class="hero" id="home"><div><small>DISCOVER YOUR TIME</small><h1>TICKR</h1><p>أناقة تبدأ من التفاصيل. اكتشف تشكيلتنا المختارة من الساعات التي تضيف لمسة مميزة لكل إطلالة.</p><a class="btn" href="#products" style="display:inline-block;text-decoration:none">تسوق الآن</a></div></section>
+<main>
+<section class="wrap" id="products"><div class="sectionhead"><div><h2>مختارات TICKR</h2><p>اكتشف أحدث المنتجات</p></div><span style="color:#888;font-size:12px">TIMELESS STYLE</span></div>
+<div class="filters"><button class="filter active" onclick="setFilter('الكل',this)">الكل</button><button class="filter" onclick="setFilter('رجالي',this)">ساعات رجالي</button><button class="filter" onclick="setFilter('حريمي',this)">ساعات حريمي</button><button class="filter" onclick="setFilter('إكسسوارات',this)">إكسسوارات</button><button class="filter" onclick="setFilter('ملابس',this)">ملابس</button></div>
+<div class="grid" id="productGrid"><div class="empty">جاري تحميل المنتجات...</div></div></section>
+<section class="wrap" id="about"><div class="sectionhead"><div><h2>Why TICKR</h2><p>تجربة تسوق بسيطة وأنيقة</p></div></div><div class="features"><div class="feature"><b>اختيارات مميزة</b><span>منتجات مختارة بعناية لتناسب أسلوبك.</span></div><div class="feature"><b>طلب سهل</b><span>اطلب منتجك بسهولة من خلال الموقع.</span></div><div class="feature"><b>توسع مستمر</b><span>سنضيف فئات جديدة من المنتجات قريبًا.</span></div></div></section>
+</main>
+<footer><div class="footlogo">TICKR</div><div style="letter-spacing:3px;margin:7px 0 12px">TIMELESS STYLE</div>© <span id="year"></span> TICKR. جميع الحقوق محفوظة.</footer>
+
+<div class="overlay" id="adminModal"><div class="modal"><button class="close" onclick="closeModal('adminModal')">×</button><h2>لوحة تحكم TICKR</h2><p>سجل الدخول ببريد المدير وكلمة مرور حساب Supabase.</p><label>البريد الإلكتروني</label><input id="adminEmail" type="email" autocomplete="username"><label>كلمة المرور</label><input id="adminPass" type="password" autocomplete="current-password"><button class="btn" onclick="login()">دخول</button><p class="hint">تسجيل الدخول يتم عبر Supabase، ولا يتم تخزين كلمة المرور داخل ملفات الموقع.</p><div id="loginStatus" class="status"></div></div></div>
+<div class="overlay" id="productModal"><div class="modal"><button class="close" onclick="closeModal('productModal')">×</button><h2 id="formTitle">إضافة منتج</h2><input type="hidden" id="editId"><label>اسم المنتج</label><input id="pName"><div class="row"><div><label>السعر (جنيه)</label><input id="pPrice" type="number" min="0"></div><div><label>السعر قبل الخصم (اختياري)</label><input id="pOld" type="number" min="0"></div></div><label>القسم</label><select id="pCat"><option>رجالي</option><option>حريمي</option><option>إكسسوارات</option><option>ملابس</option></select><label>رابط صورة المنتج</label><input id="pImage" type="url" placeholder="https://..."><label>وصف المنتج</label><textarea id="pDesc" rows="3"></textarea><button class="btn" onclick="saveProduct()">حفظ المنتج</button><div id="productStatus" class="status"></div><p class="hint">في هذه النسخة ضع رابط صورة عام مباشر. رفع الصور من الجهاز إلى التخزين السحابي سنضيفه في خطوة منفصلة.</p></div></div>
+<div class="overlay" id="cartModal"><div class="modal"><button class="close" onclick="closeModal('cartModal')">×</button><h2>سلة المشتريات</h2><div id="cartLines"></div><p id="cartTotal" style="color:var(--gold);font-weight:bold"></p><label>الاسم</label><input id="cName"><label>رقم الهاتف</label><input id="cPhone" type="tel"><label>المحافظة والعنوان</label><textarea id="cAddress" rows="2"></textarea><button class="btn" onclick="placeOrder()">إرسال الطلب عبر واتساب</button><p class="hint">إرسال الطلب عبر واتساب فقط في هذه المرحلة. لن يتم حفظ بيانات العملاء في قاعدة البيانات قبل تجهيز مسار طلب آمن.</p></div></div>
+<div class="overlay" id="manageModal"><div class="modal"><button class="close" onclick="closeModal('manageModal')">×</button><h2>إدارة المنتجات</h2><div id="adminProducts"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* إعدادات الربط العامة: لا تضع هنا أي Secret أو service_role key */
+const SUPABASE_URL = "https://mbkcumyyjanmygzcilbo.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fTXbg1ubOMclV5YtBzLvRQ_rm5lXdUa";
+const WHATSAPP_NUMBER = "201000000000"; // غيّر الرقم إلى رقم المتجر بصيغة دولية بدون +
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let products=[], cart=JSON.parse(localStorage.getItem("tickr_cart")||"[]"), isAdmin=false, currentFilter="الكل";
+const money=n=>Number(n||0).toLocaleString("en-US")+" EGP";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function persistCart(){localStorage.setItem("tickr_cart",JSON.stringify(cart))}
+function setStatus(id,msg){document.getElementById(id).textContent=msg}
+async function loadProducts(){
+ const {data,error}=await db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false});
+ if(error){document.getElementById("productGrid").innerHTML='<div class="empty">تعذر تحميل المنتجات. راجع إعدادات Supabase وسياسات الوصول.</div>';console.error(error);return}
+ products=data||[];render();
+}
+function render(){
+ const list=products.filter(p=>currentFilter==="الكل"||p.category===currentFilter);
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`<article class="card"><div class="photo">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`:'<span class="logo">TICKR</span>'}</div><div class="info"><h3>${esc(p.name)}</h3><div class="price">${money(p.price)} ${p.old_price?`<span class="old">${money(p.old_price)}</span>`:""}</div><p class="desc">${esc(p.description||"")}</p><div class="actions"><button class="btn" onclick="addCart('${p.id}')">أضف للسلة</button><button class="btn outline" onclick="quickOrder('${p.id}')">اطلب الآن</button></div></div></article>`).join(""):'<div class="empty">لا توجد منتجات مضافة حتى الآن. سجل دخولك إلى لوحة التحكم لإضافة المنتجات.</div>';
+ document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0);
+}
+function setFilter(f,b){currentFilter=f;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");render()}
+function addCart(id){let x=cart.find(i=>i.id===id);x?x.qty++:cart.push({id,qty:1});persistCart();render();alert("تمت إضافة المنتج إلى السلة")}
+function quickOrder(id){addCart(id);openCart()}
+function openCart(){renderCart();document.getElementById("cartModal").style.display="flex"}
+function renderCart(){let box=document.getElementById("cartLines");box.innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);return p?`<div class="cartline"><span>${esc(p.name)} × ${x.qty}</span><span>${money(p.price*x.qty)} <button onclick="removeCart('${p.id}')" style="background:none;border:0;color:#d99">×</button></span></div>`:""}).join(""):"السلة فارغة";document.getElementById("cartTotal").textContent="الإجمالي: "+money(cart.reduce((a,x)=>{let p=products.find(y=>y.id===x.id);return a+(p?p.price*x.qty:0)},0))}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);persistCart();render();renderCart()}
+function placeOrder(){
+ if(!cart.length)return alert("السلة فارغة");
+ const name=document.getElementById("cName").value.trim(),phone=document.getElementById("cPhone").value.trim(),address=document.getElementById("cAddress").value.trim();
+ if(!name||!phone||!address)return alert("من فضلك أكمل بيانات الطلب");
+ if(WHATSAPP_NUMBER==="201000000000")return alert("قبل تفعيل الطلبات، غيّر رقم واتساب المتجر داخل إعدادات الموقع. لا ترسل بيانات عميل إلى رقم تجريبي.");
+ const lines=cart.map(x=>{let p=products.find(y=>y.id===x.id);return p?`${p.name} × ${x.qty} — ${money(p.price*x.qty)}`:""}).join("\n");
+ const total=cart.reduce((a,x)=>{let p=products.find(y=>y.id===x.id);return a+(p?p.price*x.qty:0)},0);
+ const msg=`طلب جديد من متجر TICKR\nالاسم: ${name}\nالهاتف: ${phone}\nالعنوان: ${address}\n${lines}\nالإجمالي: ${money(total)}`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+function openAdmin(){document.getElementById("adminModal").style.display="flex"}
+async function login(){
+ setStatus("loginStatus","جارٍ تسجيل الدخول...");
+ const email=document.getElementById("adminEmail").value.trim(),password=document.getElementById("adminPass").value;
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){setStatus("loginStatus","تعذر تسجيل الدخول: "+error.message);return}
+ isAdmin=true;document.getElementById("adminbar").style.display="block";closeModal("adminModal");alert("تم تسجيل الدخول بنجاح");
+}
+async function logout(){await db.auth.signOut();isAdmin=false;document.getElementById("adminbar").style.display="none"}
+function openProductForm(id=null){
+ if(!isAdmin)return alert("سجل دخول المدير أولاً");
+ const p=products.find(x=>x.id===id);document.getElementById("editId").value=p?.id||"";
+ document.getElementById("pName").value=p?.name||"";document.getElementById("pPrice").value=p?.price||"";
+ document.getElementById("pOld").value=p?.old_price||"";document.getElementById("pCat").value=p?.category||"رجالي";
+ document.getElementById("pImage").value=p?.image_url||"";document.getElementById("pDesc").value=p?.description||"";
+ document.getElementById("formTitle").textContent=p?"تعديل المنتج":"إضافة منتج";setStatus("productStatus","");
+ document.getElementById("productModal").style.display="flex";
+}
+async function saveProduct(){
+ if(!isAdmin)return alert("سجل دخول المدير أولاً");
+ const name=document.getElementById("pName").value.trim(),price=Number(document.getElementById("pPrice").value);
+ if(!name||!Number.isFinite(price)||price<=0)return alert("اكتب اسم المنتج وسعرًا صحيحًا");
+ const old=Number(document.getElementById("pOld").value)||null,category=document.getElementById("pCat").value;
+ const image_url=document.getElementById("pImage").value.trim()||null,description=document.getElementById("pDesc").value.trim();
+ const id=document.getElementById("editId").value;
+ const payload={name,price,old_price:old,category,image_url,description,is_active:true};
+ setStatus("productStatus","جارٍ الحفظ...");
+ const result=id?await db.from("products").update(payload).eq("id",id).select().single():await db.from("products").insert(payload).select().single();
+ if(result.error){setStatus("productStatus","فشل الحفظ: "+result.error.message);return}
+ closeModal("productModal");await loadProducts();alert("تم حفظ المنتج في قاعدة البيانات");
+}
+function manageProducts(){
+ if(!isAdmin)return;
+ document.getElementById("adminProducts").innerHTML=products.map(p=>`<div class="adminitem"><span>${esc(p.name)} — ${money(p.price)}</span><span><button class="btn outline" onclick="openProductForm('${p.id}');closeModal('manageModal')">تعديل</button> <button class="btn outline" onclick="deleteProduct('${p.id}')">حذف</button></span></div>`).join("")||"لا توجد منتجات";
+ document.getElementById("manageModal").style.display="flex";
+}
+async function deleteProduct(id){if(!isAdmin)return;if(confirm("تأكيد حذف المنتج؟")){const {error}=await db.from("products").delete().eq("id",id);if(error)return alert("تعذر الحذف: "+error.message);await loadProducts();manageProducts()}}
+function closeModal(id){document.getElementById(id).style.display="none"}
+document.getElementById("year").textContent=new Date().getFullYear();
+(async()=>{const {data}=await db.auth.getSession();if(data.session){isAdmin=true;document.getElementById("adminbar").style.display="block"}await loadProducts()})();
+</script>
+</body></html>
