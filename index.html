@@ -216,4 +216,5 @@ function closeModal(id){document.getElementById(id).style.display="none"}
 document.getElementById("year").textContent=new Date().getFullYear();
 (async()=>{const {data}=await db.auth.getSession();if(data.session){isAdmin=true;document.getElementById("adminbar").style.display="block"}await loadProducts()})();
 </script>
+ <script src="store-customization.js"></script>
 </body></html>
